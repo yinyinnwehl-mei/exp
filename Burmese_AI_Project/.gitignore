@@ -1,0 +1,7 @@
+textbooks/
+extracted_text/
+*.pdf
+*New Textbook.txt
+page2.png
+__pycache__/
+*.pyc

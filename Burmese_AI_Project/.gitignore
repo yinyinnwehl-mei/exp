@@ -1,7 +1,17 @@
+
+# Textbook files
 textbooks/
 extracted_text/
 *.pdf
-*New Textbook.txt
-page2.png
+
+# Generated AI data
+knowledge_database.json
+textbook_embeddings.npy
+
+# Python temporary files
 __pycache__/
 *.pyc
+
+# Virtual environments
+venv/
+.venv/

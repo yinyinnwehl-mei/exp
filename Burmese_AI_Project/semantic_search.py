@@ -29,22 +29,36 @@ def semantic_search(question):
     )[0]
 
     # Find the 5 most similar chunks
-    best_indices = np.argsort(similarities)[::-1][:5]
+    best_indices = np.argsort(similarities)[::-1][:2]
 
-    # Display the results
+    # Return the search results
+    results = []
+
     for index in best_indices:
         chunk = all_chunks[index]
 
+        results.append({
+            "subject": chunk["subject"],
+            "page": chunk["page"],
+            "text": chunk["text"],
+            "similarity": float(similarities[index])
+        })
+
+    return results
+
+# Run this part only when we execute this file directly
+if __name__ == "__main__":
+
+    # 5. Ask the user a question
+    question = input("Ask a question: ")
+
+    # 6. Search the textbooks
+    results = semantic_search(question)
+
+    # 7. Display the results
+    for result in results:
         print("\n-------------------------")
-        print("Subject:", chunk["subject"])
-        print("Page:", chunk["page"])
-        print("Similarity:", round(float(similarities[index]), 3))
-        print("Text:", chunk["text"])
-
-
-# 5. Ask the user a question
-question = input("Ask a question: ")
-
-# 6. Search the textbooks
-semantic_search(question)
-
+        print("Subject:", result["subject"])
+        print("Page:", result["page"])
+        print("Similarity:", round(result["similarity"], 3))
+        print("Text:", result["text"])
